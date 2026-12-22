@@ -1,0 +1,11 @@
+蜕变寻种 / SeedLens 1.0.0
+独立非官方工具，适配 Transformation Pixel Dungeon 0.3.2fix1，内容版本 v6。
+种子生成、查找与详情计算均由本项目的 Rust 实现。基于下列项目的规则、物品名称及美术资源，采用 GNU GPL v3 或更高版本。保留各自权利人的版权。完整协议见 LICENSE.txt。
+Transformation Pixel Dungeon — DongyuSangyu 及贡献者
+https://github.com/dongyusangyu/transformation-pixel-dungeon-master/tree/91a78b3a70791d66ba56f0a96ab85f5596ef3892
+Shattered Pixel Dungeon — Copyright (C) 2014–2025 Evan Debenham
+Pixel Dungeon — Copyright (C) 2012–2015 Oleg Dolya
+界面用到上游 core/src/main/assets 目录的 sprites/items.png、sprites/ex_items.png、sprites/item_icons.png 及 interfaces/icons.png。原始图集未经重绘，状态页背景由本项目绘制。
+Ark Pixel Font — Copyright (c) 2021 TakWolf. SIL Open Font License 1.1，详见 OFL.txt。
+https://github.com/TakWolf/ark-pixel-font/releases/tag/2026.11.10
+Rust 依赖及其许可见 THIRD-PARTY.txt。此软件不附带任何担保。再分发二进制时请按许可证提供对应源码。
