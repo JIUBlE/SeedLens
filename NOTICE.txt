@@ -1,11 +1,13 @@
-蜕变寻种 / SeedLens 1.1.0
+蜕变寻种 / SeedLens 1.1.1
 独立非官方工具，适配 Transformation Pixel Dungeon 0.3.2fix1，内容版本 v6。
-种子生成、查找与详情计算均由本项目的 Rust 实现。基于下列项目的规则、物品名称及美术资源，采用 GNU GPL v3 或更高版本。保留各自权利人的版权。完整协议见 LICENSE.txt。
+种子查找和物品清单由本项目的 Rust 引擎计算。楼层预览按需使用下列项目的 Java 生成器和地形图集，在本机离线绘制。基于下列项目的规则、物品名称及美术资源，采用 GNU GPL v3 或更高版本。保留各自权利人的版权。完整协议见 LICENSE.txt。
 Transformation Pixel Dungeon — DongyuSangyu 及贡献者
 https://github.com/dongyusangyu/transformation-pixel-dungeon-master/tree/91a78b3a70791d66ba56f0a96ab85f5596ef3892
 Shattered Pixel Dungeon — Copyright (C) 2014–2025 Evan Debenham
 Pixel Dungeon — Copyright (C) 2012–2015 Oleg Dolya
-界面用到上游 core/src/main/assets 目录的 sprites/items.png、sprites/ex_items.png、sprites/item_icons.png 及 interfaces/icons.png。原始图集未经重绘，状态页背景由本项目绘制。
+界面用到上游 core/src/main/assets 目录的 sprites/items.png、sprites/ex_items.png、sprites/item_icons.png 及 interfaces/icons.png、interfaces/Challenge_icons.png。另用 environment 目录的 tiles、water 和 terrain_features 图集。原始图集未经重绘，状态页背景由本项目绘制。
 Ark Pixel Font — Copyright (c) 2021 TakWolf. SIL Open Font License 1.1，详见 OFL.txt。
 https://github.com/TakWolf/ark-pixel-font/releases/tag/2026.11.10
 Rust 依赖及其许可见 THIRD-PARTY.txt。此软件不附带任何担保。再分发二进制时请按许可证提供对应源码。
+
+地图适配层见 src/map，2026-12-23。针对本地无界面运行关闭材质上传、读档、教程和偏好存取，保留房间生成、地形铺设和图块拼接规则。移动版独立安装包和电脑版使用 libGDX 1.12.1、gdx-controllers 2.2.4、gdx-jnigen-loader 2.3.1（Apache License 2.0，全文见 THIRD-PARTY.txt）。电脑版使用 JSON-java 20170516 和精简 OpenJDK 17，运行环境声明见 map/runtime/legal。面向游戏接入的 AAR 不含地图生成器。
