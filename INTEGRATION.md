@@ -1,13 +1,13 @@
-# 蜕变寻种 1.0.0 · 引擎接入
+# 蜕变寻种 1.1.0 · 引擎接入
 
 适配蜕变地牢 0.3.2fix1，内容规则 v6，接口版本 1。宿主负责界面、游戏状态和任务调度。引擎只接收一批查询参数，返回该批结果。运行时不需要 WebView、独立 APK、网络权限、磁盘数据或游戏对象。
 
 ## Android 游戏
 
-将 `SeedLens-1.0.0-engine-arm64.aar` 放进 Android 模块的 `libs`。Groovy Gradle 在 dependencies 中加入下列一行。
+将 `SeedLens-1.1.0-engine-arm64.aar` 放进 Android 模块的 `libs`。Groovy Gradle 在 dependencies 中加入下列一行。
 
 ```groovy
-implementation files('libs/SeedLens-1.0.0-engine-arm64.aar')
+implementation files('libs/SeedLens-1.1.0-engine-arm64.aar')
 ```
 
 本包只提供 arm64-v8a，最低 Android API 28，原生库按 16 KB 对齐。保留包内的 consumer ProGuard 规则。宿主若还支持更旧的系统或其他 ABI，请为兼容版本单独配置构建变体，保留原有查种入口。不要同时引入 AAR 和第二份同名原生库。仅在加载成功、游戏规则以及接口版本相符时使用。若遇到链接失败或协议不匹配，回到游戏原有实现。
@@ -44,6 +44,16 @@ final class SearchExample {
     }
 }
 ```
+
+### 按顺序找第一条
+
+1.1.0 保持接口版本 1。先检查 metadata 的 firstMatch 为 true，seedCount 为 5429503678976。旧版引擎可能忽略未知参数。
+
+给每批顶层请求添加 `"firstMatch": true`，设置 limit 为 1，reuse 为 false。引擎仍然以 count 作为本批上限。线程抢到的工作块按起点递增，任一块命中后停止发放新块，等待较早分配的块完成，最后返回序号最小的一条。未命中时 found 为 0，count 为本批长度。命中时 found 为 1，返回的 count 是从本批起点到首个命中为止的长度，包含命中本身。limit 为 0 时只省略预览。
+
+下一批从 (start + 返回的 count) % seedCount 开始。每次请求长度不超过 maxCount 和 seedCount - start 中的较小值。命中或收到手动停止请求后停止调度，再继续时用这个新起点。不要用请求的 count 计算续查位置。generated 和 impRejected 是线程实际工作量，可能包含其他线程提前计算的后续种子。首次命中模式不建立或复用装备页。
+
+### 定量搜索
 
 实际连续搜索时，版本检查只需在接入时做一次。批次间传入下一段起点，通过游戏主线程更新 UI。停止时等当前批完成，在批次间停止提交。可从 4096 个种子开始，按实测批耗时调整，保留游戏渲染所需 CPU。请勿每颗种子单独调用 JNI。进度按返回的 count 累加。每批的 hits 已按种子排序，预览填满后把 limit 设为 0 仍会统计完整命中数。上层需要全部编号时，用不超过 500 的批次且 limit 等于 count，或从最后一条预览 seed 加 1 继续取剩余范围。重复覆盖的区间不能重复计入总数。
 

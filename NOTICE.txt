@@ -1,4 +1,4 @@
-蜕变寻种 / SeedLens 1.0.0
+蜕变寻种 / SeedLens 1.1.0
 独立非官方工具，适配 Transformation Pixel Dungeon 0.3.2fix1，内容版本 v6。
 种子生成、查找与详情计算均由本项目的 Rust 实现。基于下列项目的规则、物品名称及美术资源，采用 GNU GPL v3 或更高版本。保留各自权利人的版权。完整协议见 LICENSE.txt。
 Transformation Pixel Dungeon — DongyuSangyu 及贡献者

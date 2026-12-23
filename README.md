@@ -1,4 +1,4 @@
-# 蜕变寻种 · SeedLens
+# 蜕变寻种 · SeedLens 1.1.0
 
 想在前四层拿到一把带魔晶附魔的短剑，第七层再捡到财富之戒？把两件装备和各自的楼层填进去，**蜕变寻种**就能帮你找出符合条件的地图种子。手里已有种子码，也可以直接查看这一局 1–26 层的物品和来源。
 
@@ -6,14 +6,29 @@
 
 ## 下载安装
 
-打开 [SeedLens 1.0.0 下载页](https://github.com/JIUBlE/SeedLens/releases/tag/v1.0.0)，在页面下方的 **Assets** 里选择与你的设备对应的文件。
+打开 [1.1.0 发布页](https://github.com/JIUBlE/SeedLens/releases/tag/v1.1.0) 或直接下载适合你的版本。安卓用户可覆盖安装 1.0.0。
 
 | 设备 | 下载文件 | 怎么打开 |
 | --- | --- | --- |
-| Android 9 及以上，ARM64 | [Android 安装包](https://github.com/JIUBlE/SeedLens/releases/download/v1.0.0/SeedLens-1.0.0-Android-arm64.apk) | 下载安装 APK，打开「蜕变寻种」 |
-| Windows 64 位，x64 | [Windows 压缩包](https://github.com/JIUBlE/SeedLens/releases/download/v1.0.0/SeedLens-1.0.0-Windows-x64.zip) | 完整解压，双击 `SeedLens.exe` |
+| Android 9 及以上，ARM64 | [SeedLens-1.1.0-Android-arm64.apk](https://github.com/JIUBlE/SeedLens/releases/download/v1.1.0/SeedLens-1.1.0-Android-arm64.apk) | 下载安装 APK，打开「蜕变寻种」 |
+| Windows 64 位，x64 | [SeedLens-1.1.0-Windows-x64.zip](https://github.com/JIUBlE/SeedLens/releases/download/v1.1.0/SeedLens-1.1.0-Windows-x64.zip) | 完整解压，双击 SeedLens.exe |
 
 Windows 版会自动打开浏览器。使用时保留控制台窗口，关闭它即可退出。若浏览器没有自动打开，把控制台显示的 `127.0.0.1` 地址复制到浏览器即可。
+
+## 选搜索档位
+
+搜索设置默认只显示职业和档位。拖动圆钮可同时调整搜索数量与并行线程，最多到 Ultra。点「详情」或数量文字可手动设置起始种子、数量、线程等参数。收起后手动设置仍然生效，重新选档会按档位调整数量和线程。右上角的复位键恢复中档，不会改动起始种子或物品条件。
+
+| 档位 | 轻度 | 中 | 高 | 极高 | Max | Ultra | ∞ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 数量 | 1 万 | 10 万 | 100 万 | 1,000 万 | 5,000 万 | 1 亿 | 命中即停 |
+| 默认线程 | 1 | 2 | 3 | 4 | 6 | 8 | 8 |
+
+**只想找一局**，点轨道最右边的 **∞**，看到 Persistent 后点 **开始寻找**。程序从起始种子开始，遇到第一个符合所选条件的种子就停，自动展开结果。想再看一局，点 **寻找下一个**。再次点 ∞ 能恢复原来的数量和线程。
+
+- 持续寻找没有数量或时长限制。越过 ZZZ-ZZZ-ZZZ 后回到 AAA-AAA-AAA。没有符合条件的种子时会重复查找，点 **停止搜索** 可以手动中断。
+- 手动停止会等当前小批次处理完，保持条件不变可以点 **从停止处继续**。搜索期间请保持应用在前台，关闭窗口会结束任务。持续寻找不会建立全层装备索引。
+- 选「同时满足」时要在同一局满足所有物品条件。选「任一满足」时，找到任意一件即可。楼层生成规则、职业和天赋条件仍然生效。
 
 ## 先看一局
 
@@ -32,7 +47,7 @@ Windows 版会自动打开浏览器。使用时保留控制台窗口，关闭它
 
 1. 打开 **找种子**，把第一行物品改成 `魔晶短剑+1`。选中建议后，展开这一行，点 **单独选层**，选第 **1–4** 层。
 2. 点 **添加条件**，输入 `财富之戒`，给它单独选第 **7** 层。组合方式选 **同时满足**。
-3. 职业选 **战士**，关闭 **随机模式**。把 **起始种子** 填成 `126000`，**搜索数量** 填成 `1000`，点 **开始搜索**。
+3. 职业选 **战士**，展开 **详情**，保持随机模式关闭。把 **起始种子** 填成 `126000`，**搜索数量** 填成 `1000`，点 **开始搜索**。
 4. 这段范围内只有一个结果，`AAA-AAH-EXS`。展开结果，点种子码查看整局，也可以把它加入收藏。
 
 接下来，换成你想找的装备和楼层就行。每件物品都可以单独选层，没单独设置的物品跟随全局楼层。
@@ -59,12 +74,12 @@ Windows 版会自动打开浏览器。使用时保留控制台窗口，关闭它
 
 ## 开发与许可
 
-生成和搜索引擎使用 Rust 编写。想把引擎接入自己的项目，可以阅读 [Android AAR 与 Rust 接入指南](INTEGRATION.md)。测试范围和性能数据见 [验证报告](验证报告.md)。
+生成和搜索引擎使用 Rust 编写。想把引擎接入自己的项目，可以阅读 [Android AAR 与 Rust 接入指南](INTEGRATION.md)。测试范围和结果见 [验证报告](验证报告.md)。
 
 <details>
 <summary>从源码构建</summary>
 
-在 Windows 上准备 Node.js、稳定版 Rust 和 C/C++ 链接器。解压 [完整源码包](https://github.com/JIUBlE/SeedLens/releases/download/v1.0.0/SeedLens-1.0.0-source.zip)，在项目根目录打开 PowerShell，执行以下命令构建 Windows 版。
+在 Windows 上准备 Node.js、稳定版 Rust 和 C/C++ 链接器。解压[本版完整源码包](https://github.com/JIUBlE/SeedLens/releases/download/v1.1.0/SeedLens-1.1.0-source.zip)，在项目根目录打开 PowerShell，执行以下命令构建 Windows 版。
 
 ```powershell
 ./build.ps1 -SkipAndroid
